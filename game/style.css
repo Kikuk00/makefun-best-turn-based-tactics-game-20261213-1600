@@ -1,0 +1,21 @@
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0; height: 100%;
+  background: #14100d radial-gradient(1200px 700px at 50% 30%, #2b2018 0%, #14100d 70%);
+  font-family: Georgia, "Times New Roman", serif;
+  overflow: hidden;
+}
+#stage {
+  height: 100vh; display: flex; align-items: center; justify-content: center;
+}
+canvas {
+  width: min(100vw, calc(100vh * 1.6));
+  height: auto;
+  aspect-ratio: 1280 / 800;
+  display: block;
+  border-radius: 10px;
+  box-shadow: 0 24px 80px rgba(0,0,0,.75), 0 0 0 1px rgba(255,190,110,.18);
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+}

@@ -1,0 +1,176 @@
+// EMBERWARD — static game data: terrains, classes, enemies, maps, boons.
+// 6 hero classes, 7 enemy kinds (incl. the boss), 4 campaign maps, 9 terrains.
+
+export const COLS = 14;
+export const ROWS = 10;
+
+export const TERRAIN = {
+  '.': { name: 'Ember Meadow', cost: 1, def: 0, evade: 0, pass: true,
+         desc: 'Open ground. No bonus.' },
+  'F': { name: 'Pine Forest', cost: 2, def: 2, evade: 15, pass: true,
+         desc: '+2 DEF, +15% evade. Costs 2 move.' },
+  'H': { name: 'High Hill', cost: 2, def: 1, evade: 5, pass: true, high: true,
+         desc: '+1 DEF. Ranged units gain +1 range, +2 damage. Costs 2 move.' },
+  '~': { name: 'River', cost: 99, def: 0, evade: 0, pass: false,
+         desc: 'Impassable. Cross at a bridge.' },
+  '=': { name: 'Stone Bridge', cost: 1, def: 0, evade: 0, pass: true,
+         desc: 'A narrow crossing over the river.' },
+  '#': { name: 'Fortress Wall', cost: 99, def: 0, evade: 0, pass: false,
+         desc: 'Impassable stone wall.' },
+  'S': { name: 'Warden Shrine', cost: 1, def: 2, evade: 0, pass: true, heal: 6,
+         desc: '+2 DEF. Heals 6 HP at the start of your activation.' },
+  'A': { name: 'Ash Field', cost: 1, def: 0, evade: 0, pass: true, burn: 2,
+         desc: 'Smouldering ash. Burns for 2 HP at activation start.' },
+  'R': { name: 'Rampart', cost: 2, def: 3, evade: 10, pass: true, high: true,
+         desc: '+3 DEF, +10% evade. Ranged units gain +1 range. Costs 2 move.' },
+};
+
+// Hero classes. range = [min, max] Manhattan distance.
+export const CLASSES = {
+  knight: { name: 'Knight', hero: 'Ser Brann', hp: 34, move: 4, range: [1, 1], dmg: 11,
+            hit: 90, crit: 10, speed: 5, def: 3, color: '#4f83c4', accent: '#d9e6f5',
+            ability: { name: 'Shield Slam', cd: 3, kind: 'slam', range: [1, 1], dmg: 7,
+                       desc: '7 damage and STUN: the foe loses its next activation.' } },
+  archer: { name: 'Archer', hero: 'Wren', hp: 22, move: 5, range: [2, 3], dmg: 9,
+            hit: 92, crit: 20, speed: 8, def: 1, color: '#4d9e57', accent: '#e8f3d8',
+            ability: { name: 'Arrow Volley', cd: 3, kind: 'volley', range: [2, 4], dmg: 7,
+                       desc: 'Rain arrows on a cross of 5 tiles for 7 damage each.' } },
+  mage:   { name: 'Mage', hero: 'Maelis', hp: 20, move: 4, range: [2, 3], dmg: 12,
+            hit: 85, crit: 15, speed: 6, def: 0, color: '#8b5cc7', accent: '#ffd9a0',
+            ability: { name: 'Ember Nova', cd: 4, kind: 'nova', range: [2, 3], dmg: 9,
+                       desc: 'Detonate a 3x3 block of tiles for 9 fire damage.' } },
+  cleric: { name: 'Cleric', hero: 'Brother Ansel', hp: 24, move: 4, range: [1, 2], dmg: 7,
+            hit: 90, crit: 5, speed: 6, def: 1, color: '#d8b24a', accent: '#fff6dd',
+            ability: { name: 'Mend', cd: 2, kind: 'mend', range: [0, 3], dmg: 0, heal: 13,
+                       desc: 'Restore 13 HP to an ally within 3 tiles. Cures poison.' } },
+  rogue:  { name: 'Rogue', hero: 'Nix', hp: 24, move: 6, range: [1, 1], dmg: 9,
+            hit: 95, crit: 30, speed: 10, def: 1, color: '#3d8f8a', accent: '#d2f2ec',
+            ability: { name: 'Venom Fang', cd: 3, kind: 'venom', range: [1, 1], dmg: 6,
+                       desc: '6 damage and POISON: 4 HP per activation for 2 rounds.' } },
+  lancer: { name: 'Lancer', hero: 'Captain Sera', hp: 28, move: 5, range: [1, 2], dmg: 10,
+            hit: 88, crit: 15, speed: 7, def: 2, color: '#c75b4f', accent: '#ffe3d6',
+            ability: { name: 'Piercing Lance', cd: 3, kind: 'pierce', range: [1, 1], dmg: 9,
+                       desc: 'Skewer a straight line of 3 tiles for 9 damage each.' } },
+};
+
+export const ENEMIES = {
+  hound:   { name: 'Ash Hound', hp: 16, move: 6, range: [1, 1], dmg: 7, hit: 90, crit: 10,
+             speed: 9, def: 0, color: '#7a4a3a', xp: 30 },
+  imp:     { name: 'Cinder Imp', hp: 14, move: 4, range: [2, 3], dmg: 8, hit: 85, crit: 10,
+             speed: 7, def: 0, color: '#c96a2e', xp: 35,
+             ability: { name: 'Cinder Spit', cd: 3, kind: 'volley', range: [2, 4], dmg: 5 } },
+  spear:   { name: 'Ash Spearman', hp: 24, move: 4, range: [1, 2], dmg: 9, hit: 88, crit: 10,
+             speed: 5, def: 2, color: '#6e6259', xp: 45 },
+  cultist: { name: 'Ember Cultist', hp: 18, move: 4, range: [2, 3], dmg: 11, hit: 82, crit: 15,
+             speed: 6, def: 0, color: '#93355f', xp: 55,
+             ability: { name: 'Ash Nova', cd: 4, kind: 'nova', range: [2, 3], dmg: 8 } },
+  knightE: { name: 'Ashen Knight', hp: 31, move: 4, range: [1, 1], dmg: 12, hit: 88, crit: 10,
+             speed: 4, def: 3, color: '#4a4a55', xp: 70 },
+  golem:   { name: 'Cinder Golem', hp: 44, move: 3, range: [1, 1], dmg: 13, hit: 80, crit: 5,
+             speed: 3, def: 5, color: '#8a6a4a', xp: 90,
+             ability: { name: 'Magma Slam', cd: 3, kind: 'slamAoE', range: [1, 1], dmg: 8 } },
+  boss:    { name: 'Warlord Vesskar', hp: 82, move: 4, range: [1, 2], dmg: 15, hit: 90, crit: 20,
+             speed: 7, def: 4, color: '#a3231b', xp: 300, boss: true,
+             ability: { name: 'Throne Nova', cd: 3, kind: 'nova', range: [1, 3], dmg: 11 } },
+};
+
+const HERO_SPAWNS = [[1, 2], [0, 4], [1, 6], [0, 7], [2, 4], [1, 8]];
+const HERO_ORDER = ['knight', 'archer', 'mage', 'cleric', 'rogue', 'lancer'];
+
+export const MAPS = [
+  {
+    name: 'Map 1 — Ember Meadow', short: 'Ember Meadow',
+    objective: 'Defeat all 6 ash raiders',
+    theme: 'meadow',
+    rows: [
+      '....FF....H...',
+      '..F....F......',
+      '......F...FF..',
+      '.H....S.......',
+      '....FF....H...',
+      '.......F......',
+      '..F......FF...',
+      '....H.........',
+      '.F.....F...H..',
+      '.....FF.......',
+    ],
+    heroes: HERO_SPAWNS,
+    foes: [['hound', 11, 2], ['spear', 12, 4], ['imp', 12, 1], ['hound', 10, 6],
+           ['spear', 12, 7], ['cultist', 13, 5]],
+  },
+  {
+    name: 'Map 2 — The River Crossing', short: 'River Crossing',
+    objective: 'Force the bridges — defeat all 8 defenders',
+    theme: 'river',
+    rows: [
+      '....F.~....H..',
+      '..H...~..F....',
+      '......~.......',
+      '...F..=..FF...',
+      '......~.......',
+      '.H....~...S...',
+      '......=.......',
+      '....F.~..H....',
+      '..F...~.......',
+      '......~..FF...',
+    ],
+    heroes: [[1, 2], [0, 4], [1, 6], [0, 7], [2, 4], [1, 8]],
+    foes: [['spear', 8, 3], ['spear', 8, 6], ['imp', 10, 2], ['cultist', 11, 5],
+           ['hound', 9, 8], ['hound', 12, 7], ['knightE', 10, 4], ['imp', 12, 1]],
+  },
+  {
+    name: 'Map 3 — Ashen Fortress', short: 'Ashen Fortress',
+    objective: 'Storm the gate — defeat all 9 garrison troops',
+    theme: 'fortress',
+    rows: [
+      '.....A.###R...',
+      '..F....#......',
+      '....A..#..RR..',
+      '.......#......',
+      '..H....R..S...',
+      '.......R......',
+      '....A..#......',
+      '..F....#..RR..',
+      '.......#......',
+      '.....A.###R...',
+    ],
+    heroes: [[1, 2], [0, 4], [1, 6], [0, 7], [2, 4], [1, 8]],
+    foes: [['spear', 8, 4], ['spear', 8, 5], ['imp', 11, 2], ['imp', 11, 7],
+           ['cultist', 12, 4], ['knightE', 10, 5], ['golem', 11, 5], ['hound', 9, 1],
+           ['hound', 9, 8]],
+  },
+  {
+    name: 'Map 4 — Throne of Cinders', short: 'Throne of Cinders',
+    objective: 'Slay Warlord Vesskar on his ash throne',
+    theme: 'throne',
+    rows: [
+      '..A...AA...A..',
+      '....F....F....',
+      '.A....RR....A.',
+      '......RR......',
+      '..H...SS...H..',
+      '......AA......',
+      '.A....RR....A.',
+      '....F....F....',
+      '..A...AA...A..',
+      '......AA......',
+    ],
+    heroes: [[1, 2], [0, 4], [1, 6], [0, 7], [2, 4], [1, 8]],
+    foes: [['boss', 11, 4], ['golem', 10, 3], ['cultist', 12, 2], ['cultist', 12, 7],
+           ['knightE', 10, 6], ['hound', 9, 1], ['hound', 9, 8], ['imp', 13, 4]],
+  },
+];
+
+export const BOONS = [
+  { id: 'vigor', name: 'Ember Vigor', icon: '♥', desc: 'All heroes +6 max HP and heal 6.' },
+  { id: 'edge', name: 'Whetstone Oath', icon: '⚔', desc: 'All heroes +2 damage.' },
+  { id: 'boots', name: 'Ashrunner Boots', icon: '➤', desc: 'All heroes +1 move.' },
+  { id: 'aegis', name: 'Aegis of Dawn', icon: '⛨', desc: 'All heroes +1 DEF.' },
+  { id: 'focus', name: 'Hawk Focus', icon: '◎', desc: 'All heroes +8% hit, +5% crit.' },
+  { id: 'swift', name: 'Second Wind', icon: '↻', desc: 'Ability cooldowns are 1 shorter.' },
+  { id: 'mend', name: 'Shrine Blessing', icon: '✚', desc: 'Heal the whole party to full.' },
+  { id: 'rage', name: 'Cinder Rage', icon: '♨', desc: '+3 damage when below half HP.' },
+  { id: 'guard', name: 'Warden Drill', icon: '⛉', desc: 'Wait grants +4 DEF instead of +2.' },
+];
+
+export { HERO_ORDER };
